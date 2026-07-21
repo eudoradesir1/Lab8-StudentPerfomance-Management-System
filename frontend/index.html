@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>
+        Student Performance Management System
+    </title>
+
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+<h1>
+Student Performance Management System
+</h1>
+
+
+
+<div class="container">
+
+
+
+<!-- Dashboard Statistics -->
+
+<h2>
+Class Statistics
+</h2>
+
+
+<div class="dashboard">
+
+
+
+    <div class="stat-card">
+
+        <h3>
+        Total Students
+        </h3>
+
+        <p id="totalStudents">
+        0
+        </p>
+
+    </div>
+
+
+
+
+
+    <div class="stat-card">
+
+        <h3>
+        Total Marks
+        </h3>
+
+        <p id="totalMarks">
+        0
+        </p>
+
+    </div>
+
+
+
+
+
+    <div class="stat-card">
+
+        <h3>
+        Average Marks
+        </h3>
+
+        <p id="averageMarks">
+        0
+        </p>
+
+    </div>
+
+
+
+
+
+    <div class="stat-card">
+
+        <h3>
+        Highest Student
+        </h3>
+
+        <p id="highestStudent">
+        None
+        </p>
+
+    </div>
+
+
+
+
+
+    <div class="stat-card">
+
+        <h3>
+        Lowest Student
+        </h3>
+
+        <p id="lowestStudent">
+        None
+        </p>
+
+    </div>
+
+
+
+
+
+    <div class="stat-card">
+
+        <h3>
+        Passing Students
+        </h3>
+
+        <p id="passCount">
+        0
+        </p>
+
+    </div>
+
+
+
+
+
+    <div class="stat-card">
+
+        <h3>
+        Failing Students
+        </h3>
+
+        <p id="failCount">
+        0
+        </p>
+
+        <!-- Grade Distribution -->
+
+<div class="stat-card">
+
+<h3>
+Grade Distribution
+</h3>
+
+
+<p id="gradeDistribution">
+
+No Data
+
+</p>
+
+
+</div>
+    </div>
+
+
+
+</div>
+
+
+
+
+
+
+<!-- Add Student Section -->
+
+<h2>
+Add Student
+</h2>
+
+
+<form id="studentForm">
+
+
+<input 
+type="text" 
+id="name"
+placeholder="Student Name"
+>
+
+
+
+<select id="major">
+
+<option value="">
+Select Major
+</option>
+
+<option>
+Computer Science
+</option>
+
+<option>
+Information Technology
+</option>
+
+<option>
+Cybersecurity
+</option>
+
+<option>
+Data Science
+</option>
+
+<option>
+Software Engineering
+</option>
+
+
+</select>
+
+
+
+
+
+<select id="course">
+
+
+<option value="">
+Select Course
+</option>
+
+
+</select>
+
+
+
+
+
+<input
+type="number"
+id="marks"
+placeholder="Marks"
+>
+
+
+
+
+<button type="submit">
+
+Add Student
+
+</button>
+
+
+
+</form>
+
+
+
+
+
+
+
+
+<!-- Student Records Section -->
+
+
+<h2>
+Student Records
+</h2>
+
+
+
+
+<!-- Search and Filter -->
+
+
+<div class="filters">
+
+
+<input 
+type="text"
+id="searchInput"
+placeholder="Search student name"
+>
+
+
+
+
+<select id="majorFilter">
+
+
+<option value="">
+All Majors
+</option>
+
+
+
+<option>
+Computer Science
+</option>
+
+
+
+<option>
+Information Technology
+</option>
+
+
+
+<option>
+Cybersecurity
+</option>
+
+
+
+<option>
+Data Science
+</option>
+
+
+
+<option>
+Software Engineering
+</option>
+
+
+
+</select>
+
+
+
+</div>
+
+
+
+
+
+
+
+<table>
+
+
+<thead>
+
+
+<tr>
+
+
+<th>Name</th>
+
+<th>Major</th>
+
+<th>Course</th>
+
+<th>Marks</th>
+
+<th>Grade</th>
+
+<th>Status</th>
+
+<th>Actions</th>
+
+
+
+</tr>
+
+
+</thead>
+
+
+
+
+<tbody id="studentTable">
+
+
+</tbody>
+
+
+
+</table>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+<script src="js/app.js"></script>
+
+
+
+</body>
+
+
+</html>
