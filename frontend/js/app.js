@@ -695,77 +695,92 @@ function displayStudents(students){
     document.getElementById("studentTable");
 
 
-
     table.innerHTML = "";
-
 
 
 
     students.forEach(student => {
 
 
+        let gradeClass = "";
+
+
+        if(student.grade.startsWith("A")){
+
+            gradeClass = "grade-a";
+
+        }
+
+        else if(student.grade.startsWith("B")){
+
+            gradeClass = "grade-b";
+
+        }
+
+        else if(student.grade.startsWith("C")){
+
+            gradeClass = "grade-c";
+
+        }
+
+        else if(student.grade.startsWith("D")){
+
+            gradeClass = "grade-d";
+
+        }
+
+        else{
+
+            gradeClass = "grade-f";
+
+        }
+
+
 
         const row = `
 
-
         <tr>
 
+            <td>${student.name}</td>
 
-        <td>${student.name}</td>
+            <td>${student.major}</td>
 
+            <td>${student.course}</td>
 
-        <td>${student.major}</td>
+            <td>${student.marks}</td>
 
+            <td class="${gradeClass}">
+                ${student.grade}
+            </td>
 
-        <td>${student.course}</td>
+            <td>${student.meaning}</td>
 
+            <td>${student.status}</td>
 
-        <td>${student.marks}</td>
+            <td>
 
+                <button onclick="editStudent('${student._id}')">
+                    Edit
+                </button>
 
-        <td>${student.grade}</td>
+                <button onclick="deleteStudent('${student._id}')">
+                    Delete
+                </button>
 
-
-        <td>${student.status}</td>
-
-
-        <td>
-
-
-        <button onclick="editStudent('${student._id}')">
-
-        Edit
-
-        </button>
-
-
-
-        <button onclick="deleteStudent('${student._id}')">
-
-        Delete
-
-        </button>
-
-
-        </td>
-
+            </td>
 
         </tr>
-
 
         `;
 
 
-
         table.innerHTML += row;
-
 
 
     });
 
 
 }
-
 
 
 
@@ -982,5 +997,50 @@ async function deleteStudent(id){
     loadStudents();
 
 
+
+}
+
+// Export Student Records to Excel (CSV)
+
+document
+.getElementById("exportBtn")
+.addEventListener("click", exportCSV);
+
+function exportCSV(){
+
+    if(allStudents.length === 0){
+
+        alert("There are no student records to export.");
+
+        return;
+
+    }
+
+    // CSV Header
+    let csv =
+"Student Name,Major,Course,Marks,Grade,Performance Meaning,Pass/Fail\n";
+
+    // Student Data
+    allStudents.forEach(student => {
+
+        csv +=
+`${student.name},${student.major},${student.course},${student.marks},${student.grade},${student.meaning},${student.status}\n`;
+
+    });
+
+    // Create downloadable file
+    const blob = new Blob([csv], { type: "text/csv" });
+
+    const url = window.URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = "Student_Performance_Report.csv";
+
+    link.click();
+
+    window.URL.revokeObjectURL(url);
 
 }
