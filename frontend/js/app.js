@@ -688,22 +688,18 @@ F: ${gradeCount.F}
 
 // Display Students Table
 
-function displayStudents(students){
+// Display Students Table
 
+function displayStudents(students){
 
     const table =
     document.getElementById("studentTable");
 
-
     table.innerHTML = "";
-
-
 
     students.forEach(student => {
 
-
         let gradeClass = "";
-
 
         if(student.grade.startsWith("A")){
 
@@ -736,6 +732,11 @@ function displayStudents(students){
         }
 
 
+        let statusClass =
+        student.status === "Pass"
+        ? "pass-badge"
+        : "fail-badge";
+
 
         const row = `
 
@@ -749,22 +750,40 @@ function displayStudents(students){
 
             <td>${student.marks}</td>
 
-            <td class="${gradeClass}">
-                ${student.grade}
+            <td>
+
+                <span class="grade-badge ${gradeClass}">
+
+                    ${student.grade}
+
+                </span>
+
             </td>
 
             <td>${student.meaning}</td>
 
-            <td>${student.status}</td>
+            <td>
+
+                <span class="${statusClass}">
+
+                    ${student.status}
+
+                </span>
+
+            </td>
 
             <td>
 
                 <button onclick="editStudent('${student._id}')">
-                    Edit
+
+                    ✏️ Edit
+
                 </button>
 
                 <button onclick="deleteStudent('${student._id}')">
-                    Delete
+
+                    🗑️ Delete
+
                 </button>
 
             </td>
@@ -773,12 +792,9 @@ function displayStudents(students){
 
         `;
 
-
         table.innerHTML += row;
 
-
     });
-
 
 }
 
