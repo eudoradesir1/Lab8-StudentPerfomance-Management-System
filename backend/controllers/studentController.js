@@ -96,7 +96,19 @@ exports.addStudent = async (req, res) => {
 
     const { name, major, course, marks } = req.body;
 
+    const existingStudent = await Student.findOne({
+    name,
+    major,
+    course
+});
 
+if(existingStudent){
+
+    return res.status(400).json({
+        message:"This student already exists."
+    });
+
+}
 
     // Required fields
 
@@ -174,51 +186,90 @@ exports.addStudent = async (req, res) => {
     });
   }
 };
-exports.getStudentsById = async (req, res) => {
+
+exports.getStudents = async (req,res)=>{
   try {
 
     const students = await Student.find();
 
     res.json(students);
 
-  } catch (error) {
+  } catch(error){
+
     res.status(500).json({
-      message: error.message
+      message:error.message
     });
+
   }
+};
+
+exports.getStudentById = async (req,res)=>{
+
+  try {
+
+    const student = await Student.findById(req.params.id);
+
+
+    if(!student){
+
+      return res.status(404).json({
+        message:"Student not found"
+      });
+
+    }
+
+
+    res.json(student);
+
+
+  } catch(error){
+
+    res.status(500).json({
+      message:error.message
+    });
+
+  }
+
 };
 exports.updateStudent = async (req, res) => {
   try {
 
     const { name, major, course, marks } = req.body;
 
+
+    // Required fields
     if (!name || !major || !course || marks === undefined) {
-
-    return res.status(400).json({
-        message:"All fields are required"
-    });
-
-}
+      return res.status(400).json({
+        message: "All fields are required"
+      });
+    }
 
 
-if (!/^[a-zA-Z\s]+$/.test(name)) {
+    // Name validation
+    if (!/^[a-zA-Z\s]+$/.test(name)) {
+      return res.status(400).json({
+        message: "Student name can only contain letters"
+      });
+    }
 
-    return res.status(400).json({
-        message:"Student name can only contain letters"
-    });
 
-}
+    // Marks validation
+    if (isNaN(marks)) {
+      return res.status(400).json({
+        message: "Marks must be a number"
+      });
+    }
 
 
-if (marks < 0 || marks > 100) {
+    if (marks < 0 || marks > 100) {
+      return res.status(400).json({
+        message: "Marks must be between 0 and 100"
+      });
+    }
 
-    return res.status(400).json({
-        message:"Marks must be between 0 and 100"
-    });
 
-}
+    const gradeInfo = calculateGrade(Number(marks));
 
-    const gradeInfo = calculateGrade(marks);
 
     const updatedStudent = await Student.findByIdAndUpdate(
       req.params.id,
@@ -232,15 +283,28 @@ if (marks < 0 || marks > 100) {
         color: gradeInfo.color,
         status: gradeInfo.status
       },
-      { new: true }
+      {
+        new: true
+      }
     );
+
+
+    if (!updatedStudent) {
+      return res.status(404).json({
+        message:"Student not found"
+      });
+    }
+
 
     res.json(updatedStudent);
 
-  } catch (error) {
+
+  } catch(error){
+
     res.status(500).json({
-      message: error.message
+      message:error.message
     });
+
   }
 };
 // DELETE STUDENT

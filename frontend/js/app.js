@@ -688,8 +688,6 @@ F: ${gradeCount.F}
 
 // Display Students Table
 
-// Display Students Table
-
 function displayStudents(students){
 
     const table =
@@ -738,6 +736,15 @@ function displayStudents(students){
         : "fail-badge";
 
 
+        // Format Dates
+
+        const createdDate =
+        new Date(student.createdAt).toLocaleDateString();
+
+        const updatedDate =
+        new Date(student.updatedAt).toLocaleDateString();
+
+
         const row = `
 
         <tr>
@@ -772,6 +779,10 @@ function displayStudents(students){
 
             </td>
 
+            <td>${createdDate}</td>
+
+            <td>${updatedDate}</td>
+
             <td>
 
                 <button onclick="editStudent('${student._id}')">
@@ -797,6 +808,8 @@ function displayStudents(students){
     });
 
 }
+
+
 
 
 
